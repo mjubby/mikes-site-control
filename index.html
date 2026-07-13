@@ -1,1 +1,488 @@
-placeholder
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Site Control</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0d0d;
+    --steel: #1c1c1c;
+    --steel-hover: #262626;
+    --steel-border: #3a3a3a;
+    --text: #f1eeea;
+    --sub: #a8a29b;
+    --safety-yellow: #ff6a13;
+    --safety-orange: #b33f00;
+    --hazard-dark: #111111;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    height: 100%;
+    background-color: #12141c;
+    color: var(--text);
+    font-family: 'Roboto Condensed', Arial, sans-serif;
+  }
+  body {
+    min-height: 100vh;
+    margin: 0;
+    position: relative;
+  }
+  .bg-scene {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: block;
+    z-index: 0;
+  }
+  .page-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 30px 20px 60px;
+  }
+  .hazard-bar {
+    width: 100%;
+    max-width: 700px;
+    height: 10px;
+    border-radius: 3px;
+    background: repeating-linear-gradient(
+      45deg,
+      var(--safety-yellow),
+      var(--safety-yellow) 14px,
+      var(--hazard-dark) 14px,
+      var(--hazard-dark) 28px
+    );
+    margin-bottom: 22px;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    max-width: 700px;
+    margin-bottom: 26px;
+  }
+  header .title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  header .hat {
+    font-size: 1.6rem;
+  }
+  header h1 {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    font-size: 1.4rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin: 0;
+    color: var(--safety-yellow);
+  }
+  .badge {
+    flex-shrink: 0;
+  }
+  .top-row {
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 700px;
+    margin-bottom: 8px;
+  }
+  .panel {
+    background: rgba(43,46,51,0.82);
+    backdrop-filter: blur(3px);
+    border: 1px solid var(--steel-border);
+    border-radius: 6px;
+    position: relative;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.02);
+  }
+  .panel::before, .panel::after,
+  .panel .rivet-tl, .panel .rivet-tr, .panel .rivet-bl, .panel .rivet-br {
+    content: "";
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #55595f;
+    box-shadow: inset 0 1px 1px rgba(0,0,0,0.6), 0 0.5px 0 rgba(255,255,255,0.15);
+  }
+  .panel::before { top: 6px; left: 6px; }
+  .panel::after { top: 6px; right: 6px; }
+  .panel .rivet-bl { bottom: 6px; left: 6px; }
+  .panel .rivet-br { bottom: 6px; right: 6px; }
+
+  .clock-block {
+    flex: 1;
+    min-width: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 20px;
+  }
+  .clock {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2.6rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--safety-yellow);
+    font-variant-numeric: tabular-nums;
+  }
+  .date {
+    color: var(--sub);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 2px;
+  }
+
+  a.weather {
+    flex: 1;
+    min-width: 190px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 20px;
+    text-decoration: none;
+    color: var(--text);
+    transition: background 0.15s ease;
+  }
+  a.weather:hover { background: var(--steel-hover); }
+  .weather .wx-icon { font-size: 2rem; }
+  .weather .wx-info { display: flex; flex-direction: column; }
+  .weather .temp {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+  .weather .wx-place {
+    font-size: 0.72rem;
+    color: var(--sub);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .weather .wx-source {
+    font-size: 0.62rem;
+    color: var(--sub);
+    margin-top: 2px;
+  }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 700px;
+    margin: 26px 0 12px;
+  }
+  .section-label .tag {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 600;
+    font-size: 0.78rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--hazard-dark);
+    background: var(--safety-yellow);
+    padding: 4px 12px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+  .section-label .stripe {
+    flex: 1;
+    height: 6px;
+    border-radius: 2px;
+    background: repeating-linear-gradient(
+      45deg,
+      var(--safety-yellow),
+      var(--safety-yellow) 10px,
+      var(--hazard-dark) 10px,
+      var(--hazard-dark) 20px
+    );
+    opacity: 0.5;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 14px;
+    width: 100%;
+    max-width: 700px;
+  }
+  a.tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 22px 10px;
+    text-decoration: none;
+    color: var(--text);
+    transition: background 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+  }
+  a.tile:hover {
+    background: rgba(56,60,66,0.9);
+    transform: translateY(-2px);
+    border-color: var(--safety-yellow);
+  }
+  .icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    border: 2px solid rgba(0,0,0,0.35);
+  }
+  .label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--sub);
+  }
+  footer {
+    margin-top: 34px;
+    font-size: 0.65rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--sub);
+  }
+</style>
+</head>
+<body>
+
+  <svg class="bg-scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#181a2e"/>
+        <stop offset="45%" stop-color="#3a2350"/>
+        <stop offset="75%" stop-color="#c9480f"/>
+        <stop offset="100%" stop-color="#f5b800"/>
+      </linearGradient>
+      <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#12233a"/>
+        <stop offset="100%" stop-color="#070a11"/>
+      </linearGradient>
+    </defs>
+    <rect width="1600" height="900" fill="url(#sky)"/>
+    <circle cx="1280" cy="600" r="85" fill="#ffce4d" opacity="0.9"/>
+    <rect x="0" y="660" width="1600" height="240" fill="url(#water)"/>
+
+    <!-- Harbour Bridge -->
+    <g fill="#0c0d10">
+      <!-- arch band (top curve + offset bottom curve, closed) -->
+      <path d="M150,705
+               C150,520 350,420 500,405
+               C650,420 850,520 850,705
+               C850,538 650,438 500,423
+               C350,438 150,538 150,705 Z"/>
+      <!-- diagonal truss bracing inside the arch -->
+      <g stroke="#181a2e" stroke-width="2.5" opacity="0.55">
+        <line x1="230" y1="610" x2="270" y2="580"/>
+        <line x1="270" y1="580" x2="310" y2="555"/>
+        <line x1="310" y1="555" x2="360" y2="500"/>
+        <line x1="360" y1="500" x2="420" y2="460"/>
+        <line x1="420" y1="460" x2="500" y2="440"/>
+        <line x1="500" y1="440" x2="580" y2="460"/>
+        <line x1="580" y1="460" x2="640" y2="500"/>
+        <line x1="640" y1="500" x2="690" y2="555"/>
+        <line x1="690" y1="555" x2="730" y2="580"/>
+        <line x1="730" y1="580" x2="770" y2="610"/>
+      </g>
+      <!-- deck -->
+      <rect x="120" y="705" width="760" height="12"/>
+      <!-- vertical hangers -->
+      <g>
+        <rect x="218" y="592" width="4" height="113"/>
+        <rect x="288" y="512" width="4" height="193"/>
+        <rect x="358" y="455" width="4" height="250"/>
+        <rect x="428" y="421" width="4" height="284"/>
+        <rect x="498" y="410" width="4" height="295"/>
+        <rect x="568" y="421" width="4" height="284"/>
+        <rect x="638" y="455" width="4" height="250"/>
+        <rect x="708" y="512" width="4" height="193"/>
+        <rect x="778" y="592" width="4" height="113"/>
+      </g>
+      <!-- pylons (paired towers at each end) -->
+      <path d="M128,700 L152,700 L158,830 L120,830 Z"/>
+      <path d="M158,690 L180,690 L185,830 L152,830 Z"/>
+      <path d="M848,700 L872,700 L880,830 L842,830 Z"/>
+      <path d="M820,690 L842,690 L848,830 L815,830 Z"/>
+    </g>
+
+    <!-- Opera House, turned to show the stepped, overlapping shells -->
+    <g>
+      <!-- podium -->
+      <rect x="935" y="710" width="350" height="20" fill="#0a0b0d"/>
+      <!-- shells, largest/closest to smallest/farthest, each overlapping the next -->
+      <path d="M955,720 Q935,600 1000,558 L1052,720 Z" fill="#090a0c" stroke="#1c1f26" stroke-width="1.5"/>
+      <path d="M1028,720 Q1010,636 1076,594 L1117,720 Z" fill="#0d0f13" stroke="#1c1f26" stroke-width="1.5"/>
+      <path d="M1093,720 Q1077,666 1141,624 L1177,720 Z" fill="#111318" stroke="#1c1f26" stroke-width="1.5"/>
+      <path d="M1153,720 Q1139,692 1196,650 L1227,720 Z" fill="#15171d" stroke="#1c1f26" stroke-width="1.5"/>
+      <path d="M1203,720 Q1191,708 1241,671 L1267,720 Z" fill="#191c22" stroke="#1c1f26" stroke-width="1.5"/>
+    </g>
+
+    <!-- water reflections -->
+    <g stroke="#f5b800" stroke-opacity="0.18" stroke-width="3">
+      <line x1="180" y1="755" x2="560" y2="755"/>
+      <line x1="650" y1="785" x2="1020" y2="785"/>
+      <line x1="950" y1="815" x2="1350" y2="815"/>
+      <line x1="300" y1="840" x2="700" y2="840"/>
+    </g>
+  </svg>
+
+  <div class="page-content">
+  <div class="hazard-bar"></div>
+  <header>
+    <div class="title-group">
+      <span class="hat">👷</span>
+      <h1>Mike's Site Control</h1>
+    </div>
+    <svg class="badge" width="48" height="58" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+      <!-- original moto shield badge, inspired by the orange/black bar-and-shield style but
+           with different wording/proportions -- not a reproduction of the Harley-Davidson trademark -->
+      <path d="M50,6 C74,6 90,14 90,20 L90,58 C90,86 72,104 50,116
+               C28,104 10,86 10,58 L10,20 C10,14 26,6 50,6 Z"
+            fill="#111111" stroke="var(--safety-yellow)" stroke-width="3"/>
+      <rect x="14" y="52" width="72" height="20" fill="var(--safety-yellow)" stroke="#111111" stroke-width="3"/>
+      <text x="50" y="67" font-family="Oswald, sans-serif" font-weight="700" font-size="15"
+            fill="#111111" text-anchor="middle">H-D</text>
+    </svg>
+  </header>
+
+  <div class="top-row">
+    <div class="panel clock-block">
+      <span class="rivet-bl"></span><span class="rivet-br"></span>
+      <div class="clock" id="clock">--:--</div>
+      <div class="date" id="date">--</div>
+    </div>
+    <a class="panel weather" id="weather" href="https://www.accuweather.com/en/search-locations?query=Madinah%20Saudi%20Arabia" target="_blank">
+      <span class="rivet-bl"></span><span class="rivet-br"></span>
+      <div class="wx-icon" id="wx-icon">🌤️</div>
+      <div class="wx-info">
+        <span class="temp" id="wx-temp">--°</span>
+        <span class="wx-place">Madinah Site</span>
+        <span class="wx-source">via AccuWeather</span>
+      </div>
+    </a>
+  </div>
+
+  <div class="section-label">
+    <span class="tag">Mail &amp; Messages</span>
+    <span class="stripe"></span>
+  </div>
+  <div class="grid">
+    <a class="panel tile" href="https://mail.google.com" target="_blank">
+      <span class="rivet-bl"></span><span class="rivet-br"></span>
+      <div class="icon" style="background:#ea4335;">M</div>
+      <div class="label">Gmail</div>
+    </a>
+    <a class="panel tile" href="https://www.facebook.com/messages" target="_blank">
+      <span class="rivet-bl"></span><span class="rivet-br"></span>
+      <div class="icon" style="background:#0084ff;">M</div>
+      <div class="label">Messenger</div>
+    </a>
+    <a class="panel tile" href="https://www.linkedin.com" target="_blank">
+      <span class="rivet-bl"></span><span class="rivet-br"></span>
+      <div class="icon" style="background:#0a66c2;">in</div>
+      <div class="label">LinkedIn</div>
+    </a>
+  </div>
+
+  <div class="section-label">
+    <span class="tag">News</span>
+    <span class="stripe"></span>
+  </div>
+  <div class="grid">
+    <a class="panel tile" href="https://www.aljazeera.com" target="_blank">
+      <span class="rivet-bl"></span><span class="rivet-br"></span>
+      <div class="icon" style="background:#fa9600;">AJ</div>
+      <div class="label">Al Jazeera</div>
+    </a>
+    <a class="panel tile" href="https://ground.news" target="_blank">
+      <span class="rivet-bl"></span><span class="rivet-br"></span>
+      <div class="icon" style="background:#2e2e2e;">G</div>
+      <div class="label">Ground News</div>
+    </a>
+    <a class="panel tile" href="https://www.cnn.com" target="_blank">
+      <span class="rivet-bl"></span><span class="rivet-br"></span>
+      <div class="icon" style="background:#cc0000;">CNN</div>
+      <div class="label">CNN</div>
+    </a>
+  </div>
+
+  <div class="section-label">
+    <span class="tag">Chess</span>
+    <span class="stripe"></span>
+  </div>
+  <div class="grid">
+    <a class="panel tile" href="https://www.chess.com" target="_blank">
+      <span class="rivet-bl"></span><span class="rivet-br"></span>
+      <div class="icon" style="background:#4a7c3f;">♞</div>
+      <div class="label">Chess.com</div>
+    </a>
+    <a class="panel tile" href="https://www.chessly.com" target="_blank">
+      <span class="rivet-bl"></span><span class="rivet-br"></span>
+      <div class="icon" style="background:#8b5cf6;">♟</div>
+      <div class="label">Chessly</div>
+    </a>
+  </div>
+
+  <footer>Site Established 2026 &middot; All Trades Welcome</footer>
+  </div>
+
+<script>
+  function tick() {
+    const now = new Date();
+    document.getElementById('clock').textContent = now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+    document.getElementById('date').textContent = now.toLocaleDateString([], {weekday:'long', year:'numeric', month:'long', day:'numeric'});
+  }
+  tick();
+  setInterval(tick, 1000 * 30);
+
+  // Weather (Madinah, Saudi Arabia). AccuWeather's own API requires a paid
+  // key, so live conditions are pulled from Open-Meteo (free, no key) and
+  // the tile links out to AccuWeather for the full forecast.
+  const WX_LAT = 24.5247, WX_LON = 39.5692;
+  const wxIcons = {
+    0: "☀️", 1: "🌤️", 2: "⛅", 3: "☁️",
+    45: "🌫️", 48: "🌫️",
+    51: "🌦️", 53: "🌦️", 55: "🌧️",
+    61: "🌧️", 63: "🌧️", 65: "🌧️",
+    71: "🌨️", 73: "🌨️", 75: "❄️",
+    80: "🌦️", 81: "🌧️", 82: "⛈️",
+    95: "⛈️", 96: "⛈️", 99: "⛈️"
+  };
+  fetch(`https://api.open-meteo.com/v1/forecast?latitude=${WX_LAT}&longitude=${WX_LON}&current_weather=true`)
+    .then(r => r.json())
+    .then(data => {
+      const cw = data.current_weather;
+      if (!cw) return;
+      document.getElementById('wx-temp').textContent = Math.round(cw.temperature) + '°C';
+      document.getElementById('wx-icon').textContent = wxIcons[cw.weathercode] || '🌡️';
+    })
+    .catch(() => {
+      document.getElementById('wx-temp').textContent = 'N/A';
+    });
+</script>
+
+</body>
+</html>
+
