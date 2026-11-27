@@ -3,321 +3,226 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b0c10">
-<meta name="description" content="Mike's personal dashboard — clock, weather, mail and news, built for the open road.">
-<title>Mike's Iron Horse</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120'%3E%3Cpath d='M50,6 C74,6 90,14 90,20 L90,58 C90,86 72,104 50,116 C28,104 10,86 10,58 L10,20 C10,14 26,6 50,6 Z' fill='%23111111' stroke='%23ffb020' stroke-width='4'/%3E%3Ccircle cx='50' cy='58' r='17' fill='none' stroke='%23ffb020' stroke-width='4'/%3E%3Ccircle cx='50' cy='58' r='4' fill='%23ffb020'/%3E%3Cg stroke='%23ffb020' stroke-width='3'%3E%3Cline x1='50' y1='44' x2='50' y2='52'/%3E%3Cline x1='50' y1='64' x2='50' y2='72'/%3E%3Cline x1='36' y1='58' x2='44' y2='58'/%3E%3Cline x1='56' y1='58' x2='64' y2='58'/%3E%3C/g%3E%3C/svg%3E">
+<title>Ride Control</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ink: #0a0b0f;
-    --panel-top: rgba(255,255,255,0.07);
-    --panel-bg: rgba(22,24,30,0.58);
-    --panel-border: rgba(255,255,255,0.10);
-    --text: #f6f3ee;
-    --sub: #a7a29a;
-    --amber: #ffb020;
-    --amber-hot: #ff7a1a;
-    --amber-deep: #c2410c;
-    --amber-ink: #1c0f02;
+    --bg: #0d0d0d;
+    --steel: #1c1c1c;
+    --steel-hover: #262626;
+    --steel-border: #3a3a3a;
+    --text: #f1eeea;
+    --sub: #a8a29b;
+    --safety-yellow: #ff6a13;
+    --safety-orange: #b33f00;
+    --hazard-dark: #111111;
   }
   * { box-sizing: border-box; }
-  html {
-    scroll-behavior: smooth;
-  }
   html, body {
     margin: 0;
-    min-height: 100%;
-    background-color: var(--ink);
+    height: 100%;
+    background-color: #12141c;
     color: var(--text);
-    font-family: 'Inter', Arial, sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
+    font-family: 'Roboto Condensed', Arial, sans-serif;
   }
-  body { position: relative; overflow-x: hidden; }
-  ::selection { background: var(--amber); color: var(--amber-ink); }
-  ::-webkit-scrollbar { width: 10px; }
-  ::-webkit-scrollbar-track { background: var(--ink); }
-  ::-webkit-scrollbar-thumb { background: #2a2c33; border-radius: 6px; border: 2px solid var(--ink); }
-  ::-webkit-scrollbar-thumb:hover { background: var(--amber-deep); }
-
-  .bg-photo {
+  body {
+    min-height: 100vh;
+    margin: 0;
+    position: relative;
+  }
+  .bg-scene {
     position: fixed;
-    inset: -3%;
-    background-image: url('assets/harbour.jpg');
-    background-size: cover;
-    background-position: center 55%;
-    filter: saturate(1.1) contrast(1.05) brightness(0.96);
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: block;
     z-index: 0;
-    animation: kenburns 32s ease-in-out infinite alternate;
-    will-change: transform;
   }
-  @keyframes kenburns {
-    0% { transform: scale(1) translate3d(0,0,0); }
-    100% { transform: scale(1.07) translate3d(-1.2%, -0.8%, 0); }
-  }
-  .bg-vignette {
-    position: fixed;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    background:
-      linear-gradient(180deg, rgba(5,6,10,0.55) 0%, rgba(5,6,10,0.08) 22%, rgba(5,6,10,0.1) 55%, rgba(5,6,10,0.72) 100%),
-      radial-gradient(ellipse 130% 90% at 50% 50%, rgba(0,0,0,0) 35%, rgba(3,4,7,0.45) 100%);
-  }
-  .bg-grain {
-    position: fixed;
-    inset: 0;
-    z-index: 2;
-    pointer-events: none;
-    opacity: 0.05;
-    mix-blend-mode: overlay;
-    background-image: radial-gradient(rgba(255,255,255,0.9) 0.6px, transparent 0.6px);
-    background-size: 3px 3px;
-  }
-
   .page-content {
     position: relative;
-    z-index: 3;
+    z-index: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
     min-height: 100vh;
-    padding: 34px 20px 64px;
+    padding: 30px 20px 60px;
   }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(14px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  .reveal { opacity: 0; animation: fadeUp 0.7s cubic-bezier(.2,.8,.2,1) forwards; }
-  .d1 { animation-delay: .02s; }
-  .d2 { animation-delay: .10s; }
-  .d3 { animation-delay: .18s; }
-  .d4 { animation-delay: .26s; }
-  .d5 { animation-delay: .34s; }
-  .d6 { animation-delay: .42s; }
-  .d7 { animation-delay: .50s; }
-
-  .road-line {
+  .hazard-bar {
     width: 100%;
     max-width: 760px;
     height: 10px;
     border-radius: 3px;
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(180deg, #2b2b2f, #141416);
-    box-shadow: 0 2px 10px rgba(0,0,0,0.45), 0 0 0 1px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.06);
-    margin-bottom: 26px;
+    background-color: #1a1a1a;
+    background-image: repeating-linear-gradient(
+      90deg,
+      var(--safety-yellow),
+      var(--safety-yellow) 26px,
+      transparent 26px,
+      transparent 44px
+    );
+    background-position: center;
+    background-repeat: repeat-x;
+    background-size: 100% 4px;
+    border: 1px solid #333;
+    margin-bottom: 22px;
   }
-  .road-line::after {
-    content: "";
-    position: absolute;
-    top: 50%; left: 0; right: 0;
-    height: 3px;
-    transform: translateY(-50%);
-    background: repeating-linear-gradient(to right, var(--amber) 0 22px, transparent 22px 42px);
-    box-shadow: 0 0 8px rgba(255,176,32,0.5);
-  }
-
   header {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
-    gap: 14px;
+    gap: 10px;
     width: 100%;
     max-width: 760px;
-    margin-bottom: 28px;
+    margin-bottom: 26px;
   }
-  header .title-group { display: flex; align-items: center; gap: 12px; }
-  header .icon-wrap {
-    width: 42px; height: 42px;
-    border-radius: 11px;
-    display: flex; align-items: center; justify-content: center;
-    background: linear-gradient(155deg, #2a2c33, #16171b 65%);
-    border: 1px solid var(--panel-border);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 6px 16px -8px rgba(0,0,0,0.7);
-    flex-shrink: 0;
+  header .title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
   }
-  header .icon-wrap span { font-size: 1.35rem; filter: drop-shadow(0 1px 1px rgba(0,0,0,.5)); }
+  header .hat {
+    font-size: 1.6rem;
+  }
   header h1 {
     font-family: 'Oswald', sans-serif;
     font-weight: 700;
-    font-size: 1.32rem;
+    font-size: 1.4rem;
     letter-spacing: 3px;
     text-transform: uppercase;
     margin: 0;
-    background: linear-gradient(90deg, #fff 0%, var(--amber) 85%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--safety-yellow);
   }
-  header .subtitle {
-    display: block;
-    font-size: 0.68rem;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--sub);
-    margin-top: 3px;
+  .badge {
+    flex-shrink: 0;
   }
-  .badge-mark { flex-shrink: 0; filter: drop-shadow(0 6px 14px rgba(0,0,0,0.55)); }
-
-  .panel {
-    background:
-      linear-gradient(160deg, var(--panel-top), rgba(255,255,255,0) 42%),
-      var(--panel-bg);
-    backdrop-filter: blur(16px) saturate(140%);
-    -webkit-backdrop-filter: blur(16px) saturate(140%);
-    border: 1px solid var(--panel-border);
-    border-radius: 10px;
-    position: relative;
-    box-shadow:
-      inset 0 1px 0 rgba(255,255,255,0.05),
-      0 1px 0 rgba(0,0,0,0.4),
-      0 18px 36px -22px rgba(0,0,0,0.75);
-  }
-  .panel .rivet {
-    content: "";
-    position: absolute;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #9aa0aa, #3a3d44 55%, #17181c 100%);
-    box-shadow: inset 0 1px 1px rgba(0,0,0,0.7), 0 0.5px 0 rgba(255,255,255,0.18);
-  }
-  .panel .rivet.tl { top: 7px; left: 7px; }
-  .panel .rivet.tr { top: 7px; right: 7px; }
-  .panel .rivet.bl { bottom: 7px; left: 7px; }
-  .panel .rivet.br { bottom: 7px; right: 7px; }
-
   .top-row {
     display: flex;
     align-items: stretch;
     justify-content: center;
-    gap: 18px;
+    gap: 20px;
     flex-wrap: wrap;
     width: 100%;
     max-width: 760px;
     margin-bottom: 8px;
   }
+  .panel {
+    background: rgba(43,46,51,0.82);
+    backdrop-filter: blur(3px);
+    border: 1px solid var(--steel-border);
+    border-radius: 6px;
+    position: relative;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.02);
+  }
+  .panel::before, .panel::after,
+  .panel .rivet-tl, .panel .rivet-tr, .panel .rivet-bl, .panel .rivet-br {
+    content: "";
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #55595f;
+    box-shadow: inset 0 1px 1px rgba(0,0,0,0.6), 0 0.5px 0 rgba(255,255,255,0.15);
+  }
+  .panel::before { top: 6px; left: 6px; }
+  .panel::after { top: 6px; right: 6px; }
+  .panel .rivet-bl { bottom: 6px; left: 6px; }
+  .panel .rivet-br { bottom: 6px; right: 6px; }
 
   .clock-block {
     flex: 1;
-    min-width: 220px;
+    min-width: 200px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 20px 22px;
-  }
-  .greeting {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.68rem;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--sub);
-    margin-bottom: 4px;
-  }
-  .greeting .dot {
-    width: 6px; height: 6px; border-radius: 50%;
-    background: #42e08a;
-    box-shadow: 0 0 0 0 rgba(66,224,138,0.6);
-    animation: pulse 2.2s infinite;
-  }
-  @keyframes pulse {
-    0% { box-shadow: 0 0 0 0 rgba(66,224,138,0.55); }
-    70% { box-shadow: 0 0 0 7px rgba(66,224,138,0); }
-    100% { box-shadow: 0 0 0 0 rgba(66,224,138,0); }
+    padding: 18px 20px;
   }
   .clock {
     font-family: 'Oswald', sans-serif;
-    font-size: 2.7rem;
+    font-size: 2.6rem;
     font-weight: 600;
     letter-spacing: 2px;
-    color: var(--amber);
+    color: var(--safety-yellow);
     font-variant-numeric: tabular-nums;
-    text-shadow: 0 0 26px rgba(255,176,32,0.35);
   }
   .date {
     color: var(--sub);
-    font-size: 0.78rem;
+    font-size: 0.8rem;
     text-transform: uppercase;
-    letter-spacing: 1.2px;
-    margin-top: 3px;
+    letter-spacing: 1px;
+    margin-top: 2px;
   }
 
   a.weather {
     flex: 1;
-    min-width: 200px;
+    min-width: 190px;
     display: flex;
     align-items: center;
-    gap: 14px;
-    padding: 20px 22px;
+    gap: 12px;
+    padding: 18px 20px;
     text-decoration: none;
     color: var(--text);
-    transition: background 0.2s ease, transform 0.2s ease;
+    transition: background 0.15s ease;
   }
-  a.weather:hover { background: rgba(255,255,255,0.03); transform: translateY(-2px); }
-  .weather .wx-icon { font-size: 2.1rem; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.4)); }
+  a.weather:hover { background: var(--steel-hover); }
+  .weather .wx-icon { font-size: 2rem; }
   .weather .wx-info { display: flex; flex-direction: column; }
   .weather .temp {
     font-family: 'Oswald', sans-serif;
-    font-size: 1.55rem;
+    font-size: 1.5rem;
     font-weight: 600;
   }
   .weather .wx-place {
     font-size: 0.72rem;
     color: var(--sub);
     text-transform: uppercase;
-    letter-spacing: 0.6px;
-    margin-top: 2px;
+    letter-spacing: 0.5px;
   }
   .weather .wx-source {
     font-size: 0.62rem;
-    color: #6f6a62;
+    color: var(--sub);
     margin-top: 2px;
   }
 
   .section-label {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     width: 100%;
     max-width: 760px;
-    margin: 30px 0 14px;
+    margin: 26px 0 12px;
   }
   .section-label .tag {
-    display: flex;
-    align-items: center;
-    gap: 6px;
     font-family: 'Oswald', sans-serif;
     font-weight: 600;
-    font-size: 0.76rem;
+    font-size: 0.78rem;
     letter-spacing: 2px;
     text-transform: uppercase;
-    color: var(--amber-ink);
-    background: linear-gradient(135deg, var(--amber) 0%, var(--amber-hot) 100%);
-    padding: 6px 14px;
-    border-radius: 4px;
+    color: var(--hazard-dark);
+    background: var(--safety-yellow);
+    padding: 4px 12px;
+    border-radius: 2px;
     white-space: nowrap;
-    box-shadow: 0 6px 18px -6px rgba(255,122,26,0.55), inset 0 1px 0 rgba(255,255,255,0.35);
   }
   .section-label .stripe {
     flex: 1;
-    height: 3px;
+    height: 6px;
     border-radius: 2px;
-    background: repeating-linear-gradient(to right, var(--amber) 0 14px, transparent 14px 28px);
-    opacity: 0.4;
+    background: repeating-linear-gradient(
+      45deg,
+      var(--safety-yellow),
+      var(--safety-yellow) 10px,
+      var(--hazard-dark) 10px,
+      var(--hazard-dark) 20px
+    );
+    opacity: 0.5;
   }
 
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
     gap: 14px;
     width: 100%;
     max-width: 760px;
@@ -327,222 +232,362 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 11px;
-    padding: 24px 10px;
+    gap: 10px;
+    padding: 22px 10px;
     text-decoration: none;
     color: var(--text);
-    transition: background 0.2s ease, transform 0.18s cubic-bezier(.2,.8,.2,1), border-color 0.2s ease, box-shadow 0.25s ease;
+    transition: background 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
   }
   a.tile:hover {
-    background: rgba(255,255,255,0.045);
-    transform: translateY(-4px);
-    border-color: rgba(255,176,32,0.45);
-    box-shadow:
-      inset 0 1px 0 rgba(255,255,255,0.06),
-      0 16px 30px -14px rgba(255,122,26,0.35),
-      0 18px 36px -22px rgba(0,0,0,0.8);
+    background: rgba(56,60,66,0.9);
+    transform: translateY(-2px);
+    border-color: var(--safety-yellow);
   }
-  a.tile:active { transform: translateY(-1px); }
-  a.tile:hover .icon { transform: scale(1.06); }
-
   .icon {
-    width: 38px;
-    height: 38px;
-    border-radius: 9px;
+    width: 36px;
+    height: 36px;
+    border-radius: 4px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 16px;
-    font-weight: 800;
+    font-size: 18px;
+    font-weight: 700;
     color: #fff;
-    position: relative;
-    overflow: hidden;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), inset 0 -8px 14px rgba(0,0,0,0.25), 0 8px 18px -8px rgba(0,0,0,0.6);
-    transition: transform 0.2s ease;
-  }
-  .icon::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(140deg, rgba(255,255,255,0.35), rgba(255,255,255,0) 50%);
+    border: 2px solid rgba(0,0,0,0.35);
   }
   .label {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.4px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--sub);
+  }
+  footer {
+    margin-top: 34px;
+    font-size: 0.65rem;
+    letter-spacing: 1px;
     text-transform: uppercase;
     color: var(--sub);
   }
 
-  footer {
-    margin-top: 40px;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    font-size: 0.64rem;
-    letter-spacing: 1.4px;
-    text-transform: uppercase;
-    color: #6f6a62;
+  .bike-panel {
+    width: 100%;
+    max-width: 760px;
+    padding: 14px 10px 6px;
   }
-  footer .line { width: 36px; height: 1px; background: linear-gradient(90deg, transparent, #6f6a62); }
-  footer .line.r { background: linear-gradient(90deg, #6f6a62, transparent); }
-
-  @media (max-width: 480px) {
-    .clock { font-size: 2.2rem; }
-    header h1 { font-size: 1.08rem; letter-spacing: 2px; }
+  .bike { width: 100%; height: auto; display: block; }
+  .bike .part { cursor: pointer; outline: none; }
+  .bike .hit { fill: rgba(0,0,0,0); }
+  .bike .lbl {
+    font-family: 'Oswald', sans-serif;
+    font-size: 15px;
+    letter-spacing: 1.2px;
+    fill: var(--sub);
+    transition: fill 0.15s ease;
   }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .bike .glyph { font-size: 34px; fill: #111; opacity: 0.85; }
+  .bike .leader { stroke: var(--sub); stroke-width: 1.2; stroke-dasharray: 3 3; }
+  .bike .dot { fill: var(--safety-yellow); }
+  .bike .beam { opacity: 0; transition: opacity 0.2s ease; }
+  .bike .shape { transition: filter 0.15s ease; }
+  .bike .part:hover .lbl, .bike .part:focus .lbl { fill: var(--safety-yellow); }
+  .bike .part:hover .leader, .bike .part:focus .leader { stroke: var(--safety-yellow); }
+  .bike .part:hover .beam, .bike .part:focus .beam { opacity: 1; }
+  .bike .part:hover .shape, .bike .part:focus .shape {
+    filter: drop-shadow(0 0 7px rgba(255,106,19,0.95)) brightness(1.15);
   }
-
-  @keyframes twinkle {
-    0%, 100% { opacity: 0.3; }
-    50% { opacity: 1; }
-  }
-  .twinkle { animation: twinkle 3.5s ease-in-out infinite; }
-  .twinkle:nth-child(2n) { animation-duration: 4.5s; animation-delay: 0.6s; }
-  .twinkle:nth-child(3n) { animation-duration: 2.8s; animation-delay: 1.2s; }
-
-  @keyframes lightGlow {
-    0%, 100% { opacity: 0.55; }
-    50% { opacity: 1; }
-  }
-  .light { animation: lightGlow 3s ease-in-out infinite; }
-  .light:nth-child(2n) { animation-delay: 0.9s; }
-  .light:nth-child(3n) { animation-delay: 1.6s; }
-
-  @keyframes shimmerMove {
-    0% { transform: translateX(0); opacity: 0.22; }
-    50% { transform: translateX(14px); opacity: 0.4; }
-    100% { transform: translateX(0); opacity: 0.22; }
-  }
-  .shimmer line { animation: shimmerMove 4.5s ease-in-out infinite; }
-  .shimmer line:nth-child(2) { animation-delay: 1s; }
 </style>
 </head>
 <body>
 
-  <div class="bg-photo"></div>
+  <svg class="bg-scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#181a2e"/>
+        <stop offset="45%" stop-color="#3a2350"/>
+        <stop offset="75%" stop-color="#c9480f"/>
+        <stop offset="100%" stop-color="#f5b800"/>
+      </linearGradient>
+      <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#12233a"/>
+        <stop offset="100%" stop-color="#070a11"/>
+      </linearGradient>
+    </defs>
+    <rect width="1600" height="900" fill="url(#sky)"/>
+    <circle cx="1280" cy="600" r="85" fill="#ffce4d" opacity="0.9"/>
+    <rect x="0" y="660" width="1600" height="240" fill="url(#water)"/>
 
-  <div class="bg-vignette"></div>
-  <div class="bg-grain"></div>
+    <!-- Harbour Bridge -->
+    <g fill="#0c0d10">
+      <!-- arch band (top curve + offset bottom curve, closed) -->
+      <path d="M150,705
+               C150,520 350,420 500,405
+               C650,420 850,520 850,705
+               C850,538 650,438 500,423
+               C350,438 150,538 150,705 Z"/>
+      <!-- diagonal truss bracing inside the arch -->
+      <g stroke="#181a2e" stroke-width="2.5" opacity="0.55">
+        <line x1="230" y1="610" x2="270" y2="580"/>
+        <line x1="270" y1="580" x2="310" y2="555"/>
+        <line x1="310" y1="555" x2="360" y2="500"/>
+        <line x1="360" y1="500" x2="420" y2="460"/>
+        <line x1="420" y1="460" x2="500" y2="440"/>
+        <line x1="500" y1="440" x2="580" y2="460"/>
+        <line x1="580" y1="460" x2="640" y2="500"/>
+        <line x1="640" y1="500" x2="690" y2="555"/>
+        <line x1="690" y1="555" x2="730" y2="580"/>
+        <line x1="730" y1="580" x2="770" y2="610"/>
+      </g>
+      <!-- deck -->
+      <rect x="120" y="705" width="760" height="12"/>
+      <!-- vertical hangers -->
+      <g>
+        <rect x="218" y="592" width="4" height="113"/>
+        <rect x="288" y="512" width="4" height="193"/>
+        <rect x="358" y="455" width="4" height="250"/>
+        <rect x="428" y="421" width="4" height="284"/>
+        <rect x="498" y="410" width="4" height="295"/>
+        <rect x="568" y="421" width="4" height="284"/>
+        <rect x="638" y="455" width="4" height="250"/>
+        <rect x="708" y="512" width="4" height="193"/>
+        <rect x="778" y="592" width="4" height="113"/>
+      </g>
+      <!-- pylons (paired towers at each end) -->
+      <path d="M128,700 L152,700 L158,830 L120,830 Z"/>
+      <path d="M158,690 L180,690 L185,830 L152,830 Z"/>
+      <path d="M848,700 L872,700 L880,830 L842,830 Z"/>
+      <path d="M820,690 L842,690 L848,830 L815,830 Z"/>
+    </g>
+
+    <!-- Opera House, turned to show the stepped, overlapping shells -->
+    <g>
+      <!-- podium -->
+      <rect x="935" y="710" width="350" height="20" fill="#0a0b0d"/>
+      <!-- shells, largest/closest to smallest/farthest, each overlapping the next -->
+      <path d="M955,720 Q935,600 1000,558 L1052,720 Z" fill="#090a0c" stroke="#1c1f26" stroke-width="1.5"/>
+      <path d="M1028,720 Q1010,636 1076,594 L1117,720 Z" fill="#0d0f13" stroke="#1c1f26" stroke-width="1.5"/>
+      <path d="M1093,720 Q1077,666 1141,624 L1177,720 Z" fill="#111318" stroke="#1c1f26" stroke-width="1.5"/>
+      <path d="M1153,720 Q1139,692 1196,650 L1227,720 Z" fill="#15171d" stroke="#1c1f26" stroke-width="1.5"/>
+      <path d="M1203,720 Q1191,708 1241,671 L1267,720 Z" fill="#191c22" stroke="#1c1f26" stroke-width="1.5"/>
+    </g>
+
+    <!-- water reflections -->
+    <g stroke="#f5b800" stroke-opacity="0.18" stroke-width="3">
+      <line x1="180" y1="755" x2="560" y2="755"/>
+      <line x1="650" y1="785" x2="1020" y2="785"/>
+      <line x1="950" y1="815" x2="1350" y2="815"/>
+      <line x1="300" y1="840" x2="700" y2="840"/>
+    </g>
+  </svg>
 
   <div class="page-content">
-  <div class="road-line reveal d1"></div>
-  <header class="reveal d1">
+  <div class="hazard-bar"></div>
+  <header>
     <div class="title-group">
-      <div class="icon-wrap"><span>🏍️</span></div>
-      <div>
-        <h1>Mike's Iron Horse</h1>
-        <span class="subtitle">Open Road Dashboard</span>
-      </div>
+      <span class="hat">🏍️</span>
+      <h1>Mike's Ride Control</h1>
     </div>
-    <svg class="badge-mark" width="46" height="56" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="badgeMetal" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#1c1c1c"/>
-          <stop offset="100%" stop-color="#050505"/>
-        </linearGradient>
-        <linearGradient id="badgeAmber" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#ffcf63"/>
-          <stop offset="100%" stop-color="#ff7a1a"/>
-        </linearGradient>
-      </defs>
-      <path d="M50,5 C75,5 91,13.5 91,20 L91,58 C91,87 72,105 50,117 C28,105 9,87 9,58 L9,20 C9,13.5 25,5 50,5 Z"
-            fill="url(#badgeMetal)" stroke="url(#badgeAmber)" stroke-width="2.5"/>
-      <!-- wire wheel glyph -->
-      <circle cx="50" cy="60" r="21" fill="none" stroke="url(#badgeAmber)" stroke-width="5"/>
-      <circle cx="50" cy="60" r="6" fill="url(#badgeAmber)"/>
-      <g stroke="url(#badgeAmber)" stroke-width="3.4">
-        <line x1="50" y1="41" x2="50" y2="52"/>
-        <line x1="50" y1="68" x2="50" y2="79"/>
-        <line x1="31" y1="60" x2="42" y2="60"/>
-        <line x1="58" y1="60" x2="69" y2="60"/>
-      </g>
+    <svg class="badge" width="48" height="58" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+      <!-- original moto shield badge, inspired by the orange/black bar-and-shield style but
+           with different wording/proportions -- not a reproduction of the Harley-Davidson trademark -->
+      <path d="M50,6 C74,6 90,14 90,20 L90,58 C90,86 72,104 50,116
+               C28,104 10,86 10,58 L10,20 C10,14 26,6 50,6 Z"
+            fill="#111111" stroke="var(--safety-yellow)" stroke-width="3"/>
+      <rect x="14" y="52" width="72" height="20" fill="var(--safety-yellow)" stroke="#111111" stroke-width="3"/>
+      <text x="50" y="67" font-family="Oswald, sans-serif" font-weight="700" font-size="15"
+            fill="#111111" text-anchor="middle">H-D</text>
     </svg>
   </header>
 
   <div class="top-row">
-    <div class="panel clock-block reveal d2">
-      <span class="rivet bl"></span><span class="rivet br"></span>
-      <div class="greeting"><span class="dot"></span><span id="greeting">On The Road</span></div>
+    <div class="panel clock-block">
+      <span class="rivet-bl"></span><span class="rivet-br"></span>
       <div class="clock" id="clock">--:--</div>
       <div class="date" id="date">--</div>
     </div>
-    <a class="panel weather reveal d3" id="weather" href="https://www.accuweather.com/en/search-locations?query=Madinah%20Saudi%20Arabia" target="_blank" rel="noopener">
-      <span class="rivet bl"></span><span class="rivet br"></span>
+    <a class="panel weather" id="weather" href="https://www.accuweather.com/en/search-locations?query=Madinah%20Saudi%20Arabia" target="_blank">
+      <span class="rivet-bl"></span><span class="rivet-br"></span>
       <div class="wx-icon" id="wx-icon">🌤️</div>
       <div class="wx-info">
         <span class="temp" id="wx-temp">--°</span>
-        <span class="wx-place">Madinah, KSA</span>
+        <span class="wx-place">Madinah Site</span>
         <span class="wx-source">via AccuWeather</span>
       </div>
     </a>
   </div>
 
-  <div class="section-label reveal d4">
-    <span class="tag">Mail &amp; Messages</span>
+  <div class="section-label">
+    <span class="tag">Tap a part to ride</span>
     <span class="stripe"></span>
   </div>
-  <div class="grid reveal d4">
-    <a class="panel tile" href="https://mail.google.com" target="_blank" rel="noopener">
-      <span class="rivet bl"></span><span class="rivet br"></span>
-      <div class="icon" style="background:linear-gradient(145deg,#ff6a58,#d2362a);">M</div>
-      <div class="label">Gmail</div>
+  <div class="panel bike-panel">
+    <span class="rivet-bl"></span><span class="rivet-br"></span>
+    <svg class="bike" viewBox="-20 0 860 470" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Motorcycle where each part is a link">
+      <defs>
+        <radialGradient id="lens" cx="50%" cy="45%" r="60%">
+          <stop offset="0%" stop-color="#fffbe0"/>
+          <stop offset="60%" stop-color="#ffd24a"/>
+          <stop offset="100%" stop-color="#c98a00"/>
+        </radialGradient>
+        <linearGradient id="tank" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ff9a52"/>
+          <stop offset="45%" stop-color="#ff6a13"/>
+          <stop offset="100%" stop-color="#9c3600"/>
+        </linearGradient>
+        <radialGradient id="chromeBall" cx="40%" cy="35%" r="70%">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="60%" stop-color="#b5bac1"/>
+          <stop offset="100%" stop-color="#5d636b"/>
+        </radialGradient>
+        <g id="wheel">
+          <circle r="70" fill="#121212" stroke="#2c2c2c" stroke-width="3"/>
+          <circle r="64" fill="none" stroke="#2a2a2a" stroke-width="1.5"/>
+          <circle r="53" fill="#202020" stroke="#d3d7dc" stroke-width="4"/>
+          <circle r="34" fill="none" stroke="#6f757c" stroke-width="2"/>
+          <g stroke="#aeb3ba" stroke-width="2.2"><line x1="14" y1="0" x2="51" y2="0" transform="rotate(0)"/><line x1="14" y1="0" x2="51" y2="0" transform="rotate(30)"/><line x1="14" y1="0" x2="51" y2="0" transform="rotate(60)"/><line x1="14" y1="0" x2="51" y2="0" transform="rotate(90)"/><line x1="14" y1="0" x2="51" y2="0" transform="rotate(120)"/><line x1="14" y1="0" x2="51" y2="0" transform="rotate(150)"/><line x1="14" y1="0" x2="51" y2="0" transform="rotate(180)"/><line x1="14" y1="0" x2="51" y2="0" transform="rotate(210)"/><line x1="14" y1="0" x2="51" y2="0" transform="rotate(240)"/><line x1="14" y1="0" x2="51" y2="0" transform="rotate(270)"/><line x1="14" y1="0" x2="51" y2="0" transform="rotate(300)"/><line x1="14" y1="0" x2="51" y2="0" transform="rotate(330)"/></g>
+          <circle r="14" fill="url(#chromeBall)" stroke="#555" stroke-width="1.5"/>
+          <circle r="5" fill="#2b2b2b"/>
+        </g>
+        <g id="cyl">
+          <rect x="401" y="240" width="52" height="66" fill="#262626" stroke="#8a9099" stroke-width="2"/>
+          <g stroke="#6a7078" stroke-width="2.4"><line x1="399" y1="250" x2="455" y2="250"/><line x1="399" y1="260" x2="455" y2="260"/><line x1="399" y1="270" x2="455" y2="270"/><line x1="399" y1="280" x2="455" y2="280"/><line x1="399" y1="290" x2="455" y2="290"/><line x1="399" y1="300" x2="455" y2="300"/></g>
+          <rect x="393" y="224" width="68" height="20" rx="5" fill="#1c1c1c" stroke="#cfd3d8" stroke-width="2.5"/>
+          <rect x="401" y="213" width="52" height="13" rx="4" fill="#2a2a2a" stroke="#cfd3d8" stroke-width="2"/>
+        </g>
+      </defs>
+
+      <!-- ground shadow -->
+      <ellipse cx="390" cy="404" rx="340" ry="9" fill="rgba(0,0,0,0.45)"/>
+
+      <!-- wheels -->
+      <use href="#wheel" x="170" y="330"/>
+      <use href="#wheel" x="610" y="330"/>
+
+      <!-- frame / swingarm -->
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M170,330 L338,320" stroke="#1c1c1c" stroke-width="14"/>
+        <path d="M170,330 L338,320" stroke="#4a4f56" stroke-width="3"/>
+        <path d="M566,180 L350,226 L338,320" stroke="#1c1c1c" stroke-width="11"/>
+        <path d="M566,190 L508,318" stroke="#1c1c1c" stroke-width="10"/>
+      </g>
+
+      <!-- rear fender + seat -->
+      <path d="M82,332 Q92,236 172,232 Q250,236 262,320 L248,322 Q238,256 172,252 Q108,256 98,336 Z" fill="#181818" stroke="#c9ced4" stroke-width="2"/>
+      <path d="M185,228 Q260,200 350,214 Q362,224 352,238 Q270,240 190,244 Q176,236 185,228 Z" fill="#0f0f0f" stroke="#3a3a3a" stroke-width="2"/>
+      <path d="M200,226 Q265,208 340,218" fill="none" stroke="#4a4a4a" stroke-width="2"/>
+
+      <!-- V-twin engine -->
+    <a class="part" href="https://ground.news" target="_blank" aria-label="Ground News">
+      <title>Ground News</title>
+      <g class="shape">
+        <use href="#cyl" transform="rotate(-24 427 306)"/>
+        <use href="#cyl" transform="rotate(24 427 306)"/>
+        <rect x="330" y="304" width="44" height="44" rx="10" fill="#232323" stroke="#cfd3d8" stroke-width="3"/>
+        <rect x="352" y="298" width="152" height="50" rx="16" fill="#2a2a2a" stroke="#cfd3d8" stroke-width="3"/>
+        <circle cx="470" cy="324" r="11" fill="#1b1b1b" stroke="#aeb3ba" stroke-width="2"/>
+        <circle cx="427" cy="262" r="27" fill="url(#chromeBall)" stroke="#5d636b" stroke-width="3"/>
+        <circle cx="427" cy="262" r="13" fill="#1b1b1b" stroke="#9aa0a8" stroke-width="2"/>
+        <circle cx="427" cy="262" r="4" fill="#ff6a13"/></g>
+      <rect class="hit" x="330" y="205" width="180" height="150"/>
+      <line class="leader" x1="462" y1="350" x2="462" y2="428"/>
+      <circle class="dot" cx="462" cy="350" r="3.5"/>
+      <text class="lbl" x="462" y="442" text-anchor="middle">GROUND NEWS</text>
     </a>
-    <a class="panel tile" href="https://www.facebook.com/messages" target="_blank" rel="noopener">
-      <span class="rivet bl"></span><span class="rivet br"></span>
-      <div class="icon" style="background:linear-gradient(145deg,#4fb6ff,#0066e0);">M</div>
-      <div class="label">Messenger</div>
+      <!-- exhaust -->
+    <a class="part" href="https://www.cnn.com" target="_blank" aria-label="CNN">
+      <title>CNN</title>
+      <g class="shape">
+        <g fill="none" stroke-linecap="round">
+          <path d="M364,250 Q345,300 330,336 Q318,352 290,350 L116,350" stroke="#8e949b" stroke-width="15"/>
+          <path d="M364,250 Q345,300 330,336 Q318,352 290,350 L116,350" stroke="#e3e6ea" stroke-width="5"/>
+          <path d="M488,250 Q512,300 480,350 Q462,374 420,374 L128,376" stroke="#8e949b" stroke-width="15"/>
+          <path d="M488,250 Q512,300 480,350 Q462,374 420,374 L128,376" stroke="#e3e6ea" stroke-width="5"/>
+          <path d="M270,350 L116,350" stroke="#8e949b" stroke-width="22"/>
+          <path d="M270,346 L116,346" stroke="#e3e6ea" stroke-width="6"/>
+          <path d="M282,376 L112,377" stroke="#8e949b" stroke-width="26"/>
+          <path d="M282,371 L112,372" stroke="#e3e6ea" stroke-width="7"/>
+        </g>
+        <ellipse cx="108" cy="350" rx="6" ry="11" fill="#1d1d1d" stroke="#cfd3d8" stroke-width="2"/>
+        <ellipse cx="104" cy="377" rx="7" ry="13" fill="#1d1d1d" stroke="#cfd3d8" stroke-width="2"/></g>
+      <rect class="hit" x="96" y="336" width="400" height="58"/>
+      <line class="leader" x1="200" y1="392" x2="200" y2="428"/>
+      <circle class="dot" cx="200" cy="392" r="3.5"/>
+      <text class="lbl" x="200" y="442" text-anchor="middle">CNN</text>
     </a>
-    <a class="panel tile" href="https://www.linkedin.com" target="_blank" rel="noopener">
-      <span class="rivet bl"></span><span class="rivet br"></span>
-      <div class="icon" style="background:linear-gradient(145deg,#2e8fd6,#084a8c);">in</div>
-      <div class="label">LinkedIn</div>
+      <!-- fuel tank -->
+    <a class="part" href="https://www.chess.com" target="_blank" aria-label="Chess.com">
+      <title>Chess.com</title>
+      <g class="shape">
+        <path d="M338,205 Q342,152 415,146 Q495,144 528,172 Q522,200 485,214 Q415,226 338,205 Z" fill="url(#tank)" stroke="#5a2200" stroke-width="2"/>
+        <path d="M362,178 Q420,160 500,170" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="4" stroke-linecap="round"/>
+        <text class="glyph" x="428" y="200" text-anchor="middle">&#9822;</text></g>
+      <rect class="hit" x="330" y="140" width="205" height="90"/>
+      <line class="leader" x1="420" y1="146" x2="420" y2="108"/>
+      <circle class="dot" cx="420" cy="146" r="3.5"/>
+      <text class="lbl" x="420" y="100" text-anchor="middle">CHESS.COM</text>
     </a>
+
+      <!-- front fork + fender -->
+      <path d="M612,330 L566,176" stroke="#8e949b" stroke-width="12" stroke-linecap="round" fill="none"/>
+      <path d="M612,330 L566,176" stroke="#e3e6ea" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <path d="M536,322 Q548,232 616,226 Q684,232 692,322 L676,324 Q668,252 616,248 Q560,252 552,324 Z" fill="#1a1a1a" stroke="#c9ced4" stroke-width="2"/>
+      <circle cx="566" cy="176" r="11" fill="#2a2a2a" stroke="#cfd3d8" stroke-width="2"/>
+
+      <!-- handlebars -->
+      <path d="M566,176 L562,148 Q556,118 520,116 Q500,114 484,122" fill="none" stroke="#1a1a1a" stroke-width="9" stroke-linecap="round"/>
+      <path d="M566,176 L562,148 Q556,118 520,116 Q500,114 484,122" fill="none" stroke="#aeb3ba" stroke-width="2" stroke-linecap="round"/>
+      <line x1="500" y1="118" x2="478" y2="124" stroke="#111" stroke-width="12" stroke-linecap="round"/>
+
+      <!-- mirror, headlight, indicator, tail light -->
+    <a class="part" href="https://www.linkedin.com" target="_blank" aria-label="LinkedIn">
+      <title>LinkedIn</title>
+      <g class="shape">
+        <path d="M524,118 L534,92" stroke="#cfd3d8" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+        <ellipse cx="538" cy="80" rx="16" ry="11" fill="#1c1c1c" stroke="#cfd3d8" stroke-width="3"/>
+        <ellipse cx="538" cy="80" rx="10" ry="6.5" fill="#7fa6c8" opacity="0.6"/></g>
+      <circle class="hit" cx="535" cy="88" r="26"/>
+      <line class="leader" x1="537" y1="66" x2="537" y2="50"/>
+      <circle class="dot" cx="537" cy="66" r="3.5"/>
+      <text class="lbl" x="537" y="42" text-anchor="middle">LINKEDIN</text>
+    </a>
+    <a class="part" href="https://mail.google.com" target="_blank" aria-label="Gmail">
+      <title>Gmail</title>
+      <g class="shape">
+        <polygon class="beam" points="636,184 732,160 732,214 636,196" fill="rgba(255,225,130,0.25)"/>
+        <rect x="574" y="182" width="24" height="14" fill="#8a9099"/>
+        <circle cx="612" cy="190" r="28" fill="#cfd3d8" stroke="#6b7078" stroke-width="2"/>
+        <circle cx="612" cy="190" r="21" fill="url(#lens)" stroke="#8a6a00" stroke-width="1.5"/>
+        <path d="M598,182 Q608,172 622,176" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="3" stroke-linecap="round"/></g>
+      <circle class="hit" cx="612" cy="190" r="34"/>
+      <line class="leader" x1="632" y1="170" x2="694" y2="136"/>
+      <circle class="dot" cx="632" cy="170" r="3.5"/>
+      <text class="lbl" x="700" y="134" text-anchor="start">GMAIL</text>
+    </a>
+    <a class="part" href="https://www.facebook.com/messages" target="_blank" aria-label="Messenger">
+      <title>Messenger</title>
+      <g class="shape">
+        <path d="M582,226 L640,224" stroke="#8a9099" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <ellipse cx="650" cy="222" rx="13" ry="9" fill="#ffb400" stroke="#7a5200" stroke-width="2"/>
+        <ellipse cx="647" cy="219" rx="5" ry="3" fill="rgba(255,255,255,0.55)"/></g>
+      <circle class="hit" cx="650" cy="222" r="22"/>
+      <line class="leader" x1="663" y1="222" x2="690" y2="226"/>
+      <circle class="dot" cx="663" cy="222" r="3.5"/>
+      <text class="lbl" x="696" y="230" text-anchor="start">MESSENGER</text>
+    </a>
+    <a class="part" href="https://www.aljazeera.com" target="_blank" aria-label="Al Jazeera">
+      <title>Al Jazeera</title>
+      <g class="shape">
+        <ellipse cx="88" cy="294" rx="9" ry="14" fill="#e01b1b" stroke="#3a0000" stroke-width="2"/>
+        <ellipse cx="86" cy="289" rx="3" ry="6" fill="rgba(255,255,255,0.45)"/></g>
+      <circle class="hit" cx="88" cy="294" r="24"/>
+      <line class="leader" x1="82" y1="281" x2="46" y2="244"/>
+      <circle class="dot" cx="82" cy="281" r="3.5"/>
+      <text class="lbl" x="-10" y="236" text-anchor="start">AL JAZEERA</text>
+    </a>
+    </svg>
   </div>
 
-  <div class="section-label reveal d5">
-    <span class="tag">News</span>
-    <span class="stripe"></span>
-  </div>
-  <div class="grid reveal d5">
-    <a class="panel tile" href="https://www.aljazeera.com" target="_blank" rel="noopener">
-      <span class="rivet bl"></span><span class="rivet br"></span>
-      <div class="icon" style="background:linear-gradient(145deg,#ffb04d,#d67600);">AJ</div>
-      <div class="label">Al Jazeera</div>
-    </a>
-    <a class="panel tile" href="https://ground.news" target="_blank" rel="noopener">
-      <span class="rivet bl"></span><span class="rivet br"></span>
-      <div class="icon" style="background:linear-gradient(145deg,#4a4d55,#212227);">G</div>
-      <div class="label">Ground News</div>
-    </a>
-    <a class="panel tile" href="https://www.cnn.com" target="_blank" rel="noopener">
-      <span class="rivet bl"></span><span class="rivet br"></span>
-      <div class="icon" style="background:linear-gradient(145deg,#ff4d4d,#b30000);">CNN</div>
-      <div class="label">CNN</div>
-    </a>
-  </div>
-
-  <div class="section-label reveal d6">
-    <span class="tag">Chess</span>
-    <span class="stripe"></span>
-  </div>
-  <div class="grid reveal d6">
-    <a class="panel tile" href="https://www.chess.com" target="_blank" rel="noopener">
-      <span class="rivet bl"></span><span class="rivet br"></span>
-      <div class="icon" style="background:linear-gradient(145deg,#7bc36a,#3f7a33);">♞</div>
-      <div class="label">Chess.com</div>
-    </a>
-    <a class="panel tile" href="https://www.chessly.com" target="_blank" rel="noopener">
-      <span class="rivet bl"></span><span class="rivet br"></span>
-      <div class="icon" style="background:linear-gradient(145deg,#a98bfa,#6d3fd1);">♟</div>
-      <div class="label">Chessly</div>
-    </a>
-  </div>
-
-  <footer class="reveal d7"><span class="line"></span>Est. 2026 &middot; Two Wheels, Open Road<span class="line r"></span></footer>
+  <footer>Est. 2026 &middot; Ride Far, Ride Safe</footer>
   </div>
 
 <script>
@@ -550,9 +595,6 @@
     const now = new Date();
     document.getElementById('clock').textContent = now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
     document.getElementById('date').textContent = now.toLocaleDateString([], {weekday:'long', year:'numeric', month:'long', day:'numeric'});
-    const h = now.getHours();
-    const greet = document.getElementById('greeting');
-    greet.textContent = h < 5 ? 'Night Ride, Mike' : h < 12 ? 'Morning Ride, Mike' : h < 17 ? 'Afternoon Ride, Mike' : h < 21 ? 'Evening Ride, Mike' : 'Night Ride, Mike';
   }
   tick();
   setInterval(tick, 1000 * 30);
