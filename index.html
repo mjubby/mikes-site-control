@@ -23,10 +23,10 @@
 
   .hero { position: relative; overflow: hidden; border-radius: 20px; border: 1px solid var(--line);
     height: clamp(560px, calc(100vh - 140px), 860px);
-    background: radial-gradient(ellipse 45% 40% at 78% 96%, rgba(255,122,43,.18), rgba(255,122,43,0) 70%),
-                radial-gradient(ellipse 55% 75% at 76% 50%, #3a4250 0%, #1b1f27 55%, #0f1116 100%); }
-  .bike { position: absolute; right: 0; bottom: 0; height: 100%; width: auto; display: block;
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 18%); mask-image: linear-gradient(to right, transparent 0%, #000 18%); }
+    background: radial-gradient(ellipse 45% 40% at 70% 96%, rgba(255,122,43,.18), rgba(255,122,43,0) 70%),
+                radial-gradient(ellipse 55% 75% at 68% 50%, #3a4250 0%, #1b1f27 55%, #0f1116 100%); }
+  .bike { position: absolute; right: 8%; bottom: 0; height: 100%; width: auto; display: block;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 18%, #000 90%, transparent 100%); mask-image: linear-gradient(to right, transparent 0%, #000 18%, #000 90%, transparent 100%); }
   .lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
   .dot { position: absolute; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(255,122,43,.28); }
   .spot { position: absolute; transform: translate(-50%, -50%); padding: 8px 13px; border-radius: 999px; background: rgba(13,15,19,.88); border: 1px solid var(--accent); font: 600 12px Inter, sans-serif; letter-spacing: .07em; text-transform: uppercase; color: #f2f3f5; white-space: nowrap; }
