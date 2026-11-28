@@ -11,7 +11,7 @@
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif; }
   a { color: var(--text); text-decoration: none; }
-  .wrap { max-width: 1240px; margin: 0 auto; padding: 32px 24px 56px; display: flex; flex-direction: column; gap: 24px; }
+  .wrap { max-width: 1480px; margin: 0 auto; padding: 32px 24px 56px; display: flex; flex-direction: column; gap: 24px; }
   header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
   .kicker { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
   h1 { margin: 0; font-family: Oswald, sans-serif; font-weight: 700; font-size: 40px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
@@ -34,11 +34,11 @@
   .days { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; font-size: 13px; color: #c9ccd3; }
   .days b { color: var(--text); }
   a.card:hover { border-color: var(--accent); }
-  .hero { border-radius: 18px; border: 1px solid var(--line); overflow: hidden; padding: 20px 24px 8px;
+  .hero { border-radius: 18px; border: 1px solid var(--line); overflow: hidden; padding: 20px 24px 16px;
     background: radial-gradient(ellipse 70% 30% at 50% 94%, rgba(255,122,43,.16), rgba(255,122,43,0) 70%),
                 radial-gradient(ellipse 60% 60% at 55% 46%, #38404e 0%, #1b1f27 55%, #0f1116 100%); }
   .hero-title { font-family: Oswald, sans-serif; font-size: 18px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
-  .stage { position: relative; max-width: 1180px; margin: 8px auto 0; aspect-ratio: 1 / .62; }
+  .stage { position: relative; max-width: min(1420px, calc((100vh - 330px) / 0.62)); min-width: min(100%, 640px); margin: 8px auto 0; aspect-ratio: 1 / .62; }
   .bikebox { position: absolute; left: 10%; top: 10.3%; width: 80%; }
   .shadow { position: absolute; left: 6%; right: 4%; bottom: 1%; height: 9%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.7), rgba(0,0,0,0)); }
   .bikebox img { position: relative; width: 100%; display: block; }
@@ -46,19 +46,12 @@
   .dot { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px rgba(255,122,43,.3); }
   .spot { position: absolute; transform: translate(-50%, -50%); padding: 7px 12px; border-radius: 999px; background: rgba(13,15,19,.85); border: 1px solid var(--accent); font: 600 12px Inter, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #f2f3f5; white-space: nowrap; }
   .spot:hover, .spot:focus { background: var(--accent); color: #111; }
-  .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-  .group { display: flex; flex-direction: column; gap: 10px; }
-  h2 { margin: 0; font-family: Oswald, sans-serif; font-weight: 500; font-size: 15px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
-  .tile { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 12px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); }
-  .tile:hover, .tile:focus { border-color: var(--accent); background: #1b1f27; }
-  .mono { width: 34px; height: 34px; flex: none; border-radius: 8px; color: #fff; display: flex; align-items: center; justify-content: center; font: 700 13px Inter, sans-serif; }
-  .tname { font-weight: 600; font-size: 14px; display: block; }
-  .tnote { font-size: 12px; color: var(--muted); display: block; }
   @media (max-width: 760px) {
     h1 { font-size: 30px; }
-    .stage { aspect-ratio: auto; }
-    .bikebox { position: relative; left: 0; top: 0; width: 100%; }
-    .lines, .dot, .spot { display: none; }
+    form { flex-basis: 100%; max-width: none; }
+    button { padding: 0 14px; }
+    .spot { padding: 4px 7px; font-size: 9px; letter-spacing: .02em; }
+    .dot { width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; }
   }
 </style>
 </head>
@@ -89,7 +82,6 @@
   <section class="hero">
     <div class="row" style="flex-wrap:wrap">
       <span class="hero-title">Tap a part to ride</span>
-      <span class="small" style="color:#c9ccd3">Every link is also listed below</span>
     </div>
     <div class="stage" id="stage">
       <div class="bikebox">
@@ -100,7 +92,6 @@
     </div>
   </section>
 
-  <section class="groups" id="groups"></section>
 </div>
 
 <script>
@@ -116,31 +107,6 @@ const SPOTS = [
   ['CNN', 'https://www.cnn.com', 12, 63, 8, 92],
   ['Ground News', 'https://ground.news', 43, 68, 46, 96]
 ];
-// ---- Link groups: [name, monogram, colour, url, note]
-const GROUPS = [
-  ['Work', [
-    ['Outlook', 'OL', '#1d5fb8', 'https://outlook.office.com/mail/', 'Alghanim mail'],
-    ['Teams', 'TM', '#4b53bc', 'https://teams.microsoft.com', 'Chats and meetings'],
-    ['Aconex', 'AX', '#c8401f', 'https://www.aconex.com', 'KEC correspondence'],
-    ['Procore', 'PC', '#e2681c', 'https://app.procore.com', 'Al Ansar'],
-    ['SharePoint', 'SP', '#0f7b6c', 'https://www.office.com', 'Project files']]],
-  ['Messages', [
-    ['Gmail', 'GM', '#c5221f', 'https://mail.google.com', 'Personal mail'],
-    ['WhatsApp', 'WA', '#1d8a4c', 'https://web.whatsapp.com', 'Family in OZ'],
-    ['Messenger', 'MS', '#3b5bdb', 'https://www.facebook.com/messages', 'Facebook'],
-    ['LinkedIn', 'IN', '#0a66c2', 'https://www.linkedin.com', 'Network']]],
-  ['News', [
-    ['Al Jazeera', 'AJ', '#b8860b', 'https://www.aljazeera.com', 'Middle East'],
-    ['ABC News', 'AB', '#333a45', 'https://www.abc.net.au/news', 'Australia'],
-    ['CNN', 'CN', '#cc0000', 'https://www.cnn.com', 'World'],
-    ['Ground News', 'GN', '#2d3138', 'https://ground.news', 'Bias check'],
-    ['Google News', 'GO', '#1a73e8', 'https://news.google.com', 'Headlines']]],
-  ['Personal', [
-    ['Chess.com', 'CH', '#5d8a2f', 'https://www.chess.com', 'Daily games'],
-    ['Claude', 'CL', '#c96442', 'https://claude.ai', 'Assistant'],
-    ['Google Drive', 'GD', '#188038', 'https://drive.google.com', 'Documents'],
-    ['AccuWeather', 'AW', '#d4561a', 'https://www.accuweather.com', 'Forecast']]]
-];
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -152,10 +118,6 @@ SPOTS.forEach(([label, url, ix, iy, lx, ly]) => {
   stage.insertAdjacentHTML('beforeend', `<span class="dot" style="left:${dx}%;top:${dy}%"></span><a class="spot" href="${esc(url)}" style="left:${lx}%;top:${ly}%">${esc(label)}</a>`);
 });
 
-// Link groups
-document.getElementById('groups').innerHTML = GROUPS.map(([name, links]) =>
-  `<div class="group"><h2>${esc(name)}</h2>` + links.map(([n, m, c, u, note]) =>
-    `<a class="tile" href="${esc(u)}"><span class="mono" style="background:${c}">${m}</span><span><span class="tname">${esc(n)}</span><span class="tnote">${esc(note)}</span></span></a>`).join('') + `</div>`).join('');
 
 // Clocks
 function tick() {
