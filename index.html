@@ -7,51 +7,57 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root { --accent: #ff7a2b; --bg: #0d0f13; --card: #151820; --line: #252a33; --text: #e8e9ec; --muted: #a3a8b3; }
+  :root { --accent: #ff7a2b; --bg: #0d0f13; --card: rgba(21,24,32,.82); --line: #262b35; --text: #e8e9ec; --muted: #a3a8b3; }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif; }
   a { color: var(--text); text-decoration: none; }
-  .wrap { max-width: 1480px; margin: 0 auto; padding: 32px 24px 56px; display: flex; flex-direction: column; gap: 24px; }
+  .wrap { max-width: 1480px; margin: 0 auto; padding: 24px 24px 28px; display: flex; flex-direction: column; gap: 18px; }
   header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
   .kicker { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
-  h1 { margin: 0; font-family: Oswald, sans-serif; font-weight: 700; font-size: 40px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+  h1 { margin: 0; font-family: Oswald, sans-serif; font-weight: 700; font-size: 38px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
   form { display: flex; flex: 1 1 320px; max-width: 520px; gap: 8px; }
   .sr { position: absolute; left: -9999px; }
-  input { flex: 1; min-width: 0; height: 48px; padding: 0 16px; border-radius: 10px; border: 1px solid #2b303a; background: #161920; color: var(--text); font: 500 15px Inter, sans-serif; }
+  input { flex: 1; min-width: 0; height: 46px; padding: 0 16px; border-radius: 10px; border: 1px solid #2b303a; background: #161920; color: var(--text); font: 500 15px Inter, sans-serif; }
   input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-  button { height: 48px; padding: 0 20px; border: 0; border-radius: 10px; background: var(--accent); color: #111; font: 600 14px Inter, sans-serif; cursor: pointer; }
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
-  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-  .label { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-  .small { font-size: 13px; color: var(--muted); }
-  .big { font-family: Oswald, sans-serif; font-size: 56px; font-weight: 600; line-height: 1; color: var(--accent); }
-  .split { border-top: 1px solid var(--line); padding-top: 12px; }
-  .bne { font-family: Oswald, sans-serif; font-size: 24px; font-weight: 500; }
-  .now { display: flex; align-items: center; gap: 14px; }
-  .temp { font-family: Oswald, sans-serif; font-size: 48px; font-weight: 600; line-height: 1; }
-  .desc { font-size: 13px; color: #c9ccd3; line-height: 1.5; }
-  .days { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; font-size: 13px; color: #c9ccd3; }
-  .days b { color: var(--text); }
-  a.card:hover { border-color: var(--accent); }
-  .hero { border-radius: 18px; border: 1px solid var(--line); overflow: hidden; padding: 20px 24px 16px;
-    background: radial-gradient(ellipse 70% 30% at 50% 94%, rgba(255,122,43,.16), rgba(255,122,43,0) 70%),
-                radial-gradient(ellipse 60% 60% at 55% 46%, #38404e 0%, #1b1f27 55%, #0f1116 100%); }
-  .hero-title { font-family: Oswald, sans-serif; font-size: 18px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
-  .stage { position: relative; max-width: min(1420px, calc((100vh - 330px) / 0.62)); min-width: min(100%, 640px); margin: 8px auto 0; aspect-ratio: 1 / .62; }
-  .bikebox { position: absolute; left: 10%; top: 10.3%; width: 80%; }
-  .shadow { position: absolute; left: 6%; right: 4%; bottom: 1%; height: 9%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.7), rgba(0,0,0,0)); }
-  .bikebox img { position: relative; width: 100%; display: block; }
+  button { height: 46px; padding: 0 20px; border: 0; border-radius: 10px; background: var(--accent); color: #111; font: 600 14px Inter, sans-serif; cursor: pointer; }
+
+  .hero { position: relative; overflow: hidden; border-radius: 20px; border: 1px solid var(--line);
+    height: clamp(560px, calc(100vh - 140px), 860px);
+    background: radial-gradient(ellipse 45% 40% at 78% 96%, rgba(255,122,43,.18), rgba(255,122,43,0) 70%),
+                radial-gradient(ellipse 55% 75% at 76% 50%, #3a4250 0%, #1b1f27 55%, #0f1116 100%); }
+  .bike { position: absolute; right: 0; bottom: 0; height: 100%; width: auto; display: block;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 18%); mask-image: linear-gradient(to right, transparent 0%, #000 18%); }
   .lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-  .dot { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px rgba(255,122,43,.3); }
-  .spot { position: absolute; transform: translate(-50%, -50%); padding: 7px 12px; border-radius: 999px; background: rgba(13,15,19,.85); border: 1px solid var(--accent); font: 600 12px Inter, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #f2f3f5; white-space: nowrap; }
+  .dot { position: absolute; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(255,122,43,.28); }
+  .spot { position: absolute; transform: translate(-50%, -50%); padding: 8px 13px; border-radius: 999px; background: rgba(13,15,19,.88); border: 1px solid var(--accent); font: 600 12px Inter, sans-serif; letter-spacing: .07em; text-transform: uppercase; color: #f2f3f5; white-space: nowrap; }
   .spot:hover, .spot:focus { background: var(--accent); color: #111; }
-  @media (max-width: 760px) {
-    h1 { font-size: 30px; }
+
+  .panel { position: absolute; left: 24px; top: 24px; bottom: 24px; width: min(30%, 380px); display: flex; flex-direction: column; gap: 14px; }
+  .hero-title { font-family: Oswald, sans-serif; font-size: 17px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin: 2px 0 2px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; backdrop-filter: blur(6px); }
+  a.card:hover { border-color: var(--accent); }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .label { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .small { font-size: 12px; color: var(--muted); }
+  .big { font-family: Oswald, sans-serif; font-size: 52px; font-weight: 600; line-height: 1; color: var(--accent); }
+  .split { border-top: 1px solid var(--line); padding-top: 10px; }
+  .bne { font-family: Oswald, sans-serif; font-size: 24px; font-weight: 500; }
+  .now { display: flex; align-items: center; gap: 12px; }
+  .temp { font-family: Oswald, sans-serif; font-size: 40px; font-weight: 600; line-height: 1; }
+  .desc { font-size: 12px; color: #c9ccd3; line-height: 1.5; }
+  .days { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; font-size: 12px; color: #c9ccd3; }
+  .days b { color: var(--text); }
+  .chips { display: none; }
+
+  @media (max-width: 900px) {
+    h1 { font-size: 28px; }
     form { flex-basis: 100%; max-width: none; }
-    button { padding: 0 14px; }
-    .spot { padding: 4px 7px; font-size: 9px; letter-spacing: .02em; }
-    .dot { width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; }
+    .hero { height: auto; display: flex; flex-direction: column; }
+    .panel { position: static; width: auto; padding: 16px; }
+    .bike { position: relative; height: auto; width: 100%; -webkit-mask-image: none; mask-image: none; }
+    .lines, .dot, .spot { display: none; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 16px; }
+    .chips a { padding: 10px 14px; border-radius: 999px; border: 1px solid var(--accent); font: 600 12px Inter, sans-serif; text-transform: uppercase; letter-spacing: .06em; }
   }
 </style>
 </head>
@@ -69,62 +75,70 @@
     </form>
   </header>
 
-  <section class="cards">
-    <div class="card">
-      <div class="row"><span class="label">Madinah</span><span class="small" id="madDate"></span></div>
-      <div class="big" id="madTime">--:--</div>
-      <div class="row split"><span class="small" style="color:#c9ccd3">Brisbane · <span id="bneDate"></span></span><span class="bne" id="bneTime">--:--</span></div>
-    </div>
-    <a class="card" id="wx-mad" href="https://www.accuweather.com/en/sa/medina/" target="_blank" rel="noopener"></a>
-    <a class="card" id="wx-bne" href="https://www.accuweather.com/en/au/brisbane/" target="_blank" rel="noopener"></a>
-  </section>
-
-  <section class="hero">
-    <div class="row" style="flex-wrap:wrap">
-      <span class="hero-title">Tap a part to ride</span>
-    </div>
-    <div class="stage" id="stage">
-      <div class="bikebox">
-        <div class="shadow"></div>
-        <img src="assets/cvo-full.webp?v=2" alt="Mike's CVO Road Glide">
+  <section class="hero" id="hero">
+    <img class="bike" id="bike" src="assets/cvo-may.webp" alt="Mike's CVO Road Glide">
+    <svg class="lines" id="lines" aria-hidden="true"></svg>
+    <div class="panel">
+      <div class="hero-title">Tap a part to ride</div>
+      <div class="card">
+        <div class="row"><span class="label">Madinah</span><span class="small" id="madDate"></span></div>
+        <div class="big" id="madTime">--:--</div>
+        <div class="row split"><span class="small" style="color:#c9ccd3">Brisbane · <span id="bneDate"></span></span><span class="bne" id="bneTime">--:--</span></div>
       </div>
-      <svg class="lines" id="lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <a class="card" id="wx-mad" href="https://www.accuweather.com/en/sa/medina/" target="_blank" rel="noopener"></a>
+      <a class="card" id="wx-bne" href="https://www.accuweather.com/en/au/brisbane/" target="_blank" rel="noopener"></a>
     </div>
+    <nav class="chips" id="chips" aria-label="Quick links"></nav>
   </section>
-
 </div>
 
 <script>
-// ---- Hotspots: [label, url, dot x/y as % of bike photo, label x/y as % of stage]
+// [label, url, dot x/y as % of bike image, label x/y as % of bike image (negative x = left of the image)]
 const SPOTS = [
-  ['LinkedIn', 'https://www.linkedin.com', 81, 7, 78, 3],
-  ['Gmail', 'https://mail.google.com', 86, 32, 95, 26],
-  ['Messenger', 'https://www.facebook.com/messages', 85, 79, 95, 80],
-  ['Chess.com', 'https://www.chess.com', 52, 35, 55, 3],
-  ['Claude', 'https://claude.ai', 38, 32, 36, 3],
-  ['Al Jazeera', 'https://www.aljazeera.com', 8, 15, 5, 8],
-  ['WhatsApp', 'https://web.whatsapp.com', 20, 39, 5, 40],
-  ['CNN', 'https://www.cnn.com', 12, 63, 8, 92],
-  ['Ground News', 'https://ground.news', 43, 68, 46, 96]
+  ['LinkedIn',    'https://www.linkedin.com',          36,  3,  -25,  6],
+  ['Claude',      'https://claude.ai',                 73, 15,  -25, 17],
+  ['Chess.com',   'https://www.chess.com',             45, 30,  -25, 28],
+  ['Al Jazeera',  'https://www.aljazeera.com',         17, 31,  -25, 39],
+  ['Gmail',       'https://mail.google.com',           80, 38,   86, 53],
+  ['WhatsApp',    'https://web.whatsapp.com',          22, 45,  -25, 50],
+  ['Ground News', 'https://ground.news',               36, 55,  -25, 61],
+  ['CNN',         'https://www.cnn.com',               15, 72,  -25, 72],
+  ['Messenger',   'https://www.facebook.com/messages', 70, 79,   34, 93]
 ];
-
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const hero = document.getElementById('hero'), bike = document.getElementById('bike'), lines = document.getElementById('lines');
 
-// Hotspots
-const stage = document.getElementById('stage'), lines = document.getElementById('lines');
-SPOTS.forEach(([label, url, ix, iy, lx, ly]) => {
-  const dx = 10 + 0.8 * ix, dy = 10.3 + 0.7935 * iy;
-  lines.insertAdjacentHTML('beforeend', `<line x1="${dx}" y1="${dy}" x2="${lx}" y2="${ly}" stroke="#ff7a2b" stroke-opacity=".75" stroke-width="1.25" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>`);
-  stage.insertAdjacentHTML('beforeend', `<span class="dot" style="left:${dx}%;top:${dy}%"></span><a class="spot" href="${esc(url)}" style="left:${lx}%;top:${ly}%">${esc(label)}</a>`);
+// Build hotspots once, then position them against the bike image whenever the layout changes
+const els = SPOTS.map(([label, url]) => {
+  const dot = document.createElement('span'); dot.className = 'dot';
+  const a = document.createElement('a'); a.className = 'spot'; a.href = url; a.textContent = label;
+  hero.append(dot, a);
+  return { dot, a };
 });
+document.getElementById('chips').innerHTML = SPOTS.map(([l, u]) => `<a href="${esc(u)}">${esc(l)}</a>`).join('');
 
+function layout() {
+  const h = hero.getBoundingClientRect(), b = bike.getBoundingClientRect();
+  if (!b.width) return;
+  lines.setAttribute('viewBox', `0 0 ${h.width} ${h.height}`);
+  let svg = '';
+  SPOTS.forEach(([, , dx, dy, lx, ly], i) => {
+    const px = (x) => b.left - h.left + (x / 100) * b.width, py = (y) => b.top - h.top + (y / 100) * b.height;
+    const x1 = px(dx), y1 = py(dy), x2 = px(lx), y2 = py(ly);
+    els[i].dot.style.left = x1 + 'px'; els[i].dot.style.top = y1 + 'px';
+    els[i].a.style.left = x2 + 'px'; els[i].a.style.top = y2 + 'px';
+    svg += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#ff7a2b" stroke-opacity=".75" stroke-width="1.25" stroke-dasharray="4 4"/>`;
+  });
+  lines.innerHTML = svg;
+}
+bike.complete ? layout() : bike.addEventListener('load', layout);
+window.addEventListener('resize', layout);
 
 // Clocks
 function tick() {
-  const now = new Date();
+  const now = new Date(), $ = (id) => document.getElementById(id);
   const t = (tz) => new Intl.DateTimeFormat('en-AU', { timeZone: tz, hour: '2-digit', minute: '2-digit', hour12: false }).format(now);
   const d = (tz) => new Intl.DateTimeFormat('en-AU', { timeZone: tz, weekday: 'short', day: 'numeric', month: 'short' }).format(now);
-  const $ = (id) => document.getElementById(id);
   $('madTime').textContent = t('Asia/Riyadh'); $('madDate').textContent = d('Asia/Riyadh');
   $('bneTime').textContent = t('Australia/Brisbane'); $('bneDate').textContent = d('Australia/Brisbane');
 }
@@ -132,10 +146,10 @@ tick(); setInterval(tick, 10000);
 
 // Weather (Open-Meteo, no key needed)
 const ICONS = {
-  sun: '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#ffb547" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
-  cloud: '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#c9ccd3" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4 4 0 1 1 .9-7.9A5.5 5.5 0 0 1 18.5 11.5 3.5 3.5 0 0 1 18 18Z"/></svg>',
-  rain: '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#9fc7ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 15a4 4 0 1 1 .9-7.9A5.5 5.5 0 0 1 18.5 8.5 3.5 3.5 0 0 1 18 15Z"/><path d="M9 18l-1 3M13 18l-1 3M17 18l-1 3"/></svg>',
-  storm: '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#9fc7ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 15a4 4 0 1 1 .9-7.9A5.5 5.5 0 0 1 18.5 8.5 3.5 3.5 0 0 1 18 15Z"/><path d="M12 13l-2 4h3l-2 4"/></svg>'
+  sun: '<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#ffb547" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+  cloud: '<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#c9ccd3" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4 4 0 1 1 .9-7.9A5.5 5.5 0 0 1 18.5 11.5 3.5 3.5 0 0 1 18 18Z"/></svg>',
+  rain: '<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#9fc7ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 15a4 4 0 1 1 .9-7.9A5.5 5.5 0 0 1 18.5 8.5 3.5 3.5 0 0 1 18 15Z"/><path d="M9 18l-1 3M13 18l-1 3M17 18l-1 3"/></svg>',
+  storm: '<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#9fc7ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 15a4 4 0 1 1 .9-7.9A5.5 5.5 0 0 1 18.5 8.5 3.5 3.5 0 0 1 18 15Z"/><path d="M12 13l-2 4h3l-2 4"/></svg>'
 };
 function describe(code) {
   if (code === 0) return ['Clear', 'sun'];
@@ -148,7 +162,7 @@ function describe(code) {
 }
 async function weather(id, city, lat, lon, tz) {
   const el = document.getElementById(id);
-  el.innerHTML = `<div class="row"><span class="label">${city} weather</span></div><div class="small">Loading…</div>`;
+  if (!el.innerHTML) el.innerHTML = `<div class="row"><span class="label">${city} weather</span></div><div class="small">Loading…</div>`;
   try {
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=${encodeURIComponent(tz)}&forecast_days=4`;
     const w = await (await fetch(url)).json();
@@ -156,7 +170,7 @@ async function weather(id, city, lat, lon, tz) {
     const day = (i) => new Intl.DateTimeFormat('en-AU', { weekday: 'short', timeZone: 'UTC' }).format(new Date(w.daily.time[i] + 'T12:00:00Z'));
     const r = Math.round;
     el.innerHTML = `
-      <div class="row"><span class="label">${city} weather</span><span class="small">Open-Meteo</span></div>
+      <div class="row"><span class="label">${city} weather</span></div>
       <div class="now">${ICONS[icon]}<div class="temp">${r(w.current.temperature_2m)}°</div>
         <div class="desc">${txt}<br>H ${r(w.daily.temperature_2m_max[0])}° · L ${r(w.daily.temperature_2m_min[0])}°</div></div>
       <div class="days split">${[1, 2, 3].map((i) => `<div>${day(i)}<br><b>${r(w.daily.temperature_2m_max[i])}° / ${r(w.daily.temperature_2m_min[i])}°</b></div>`).join('')}</div>`;
@@ -164,9 +178,8 @@ async function weather(id, city, lat, lon, tz) {
     el.innerHTML = `<div class="row"><span class="label">${city} weather</span></div><div class="small">Couldn't load. Click for AccuWeather.</div>`;
   }
 }
-weather('wx-mad', 'Madinah', 24.47, 39.61, 'Asia/Riyadh');
-weather('wx-bne', 'Brisbane', -27.47, 153.03, 'Australia/Brisbane');
-setInterval(() => { weather('wx-mad', 'Madinah', 24.47, 39.61, 'Asia/Riyadh'); weather('wx-bne', 'Brisbane', -27.47, 153.03, 'Australia/Brisbane'); }, 30 * 60 * 1000);
+const refresh = () => { weather('wx-mad', 'Madinah', 24.47, 39.61, 'Asia/Riyadh'); weather('wx-bne', 'Brisbane', -27.47, 153.03, 'Australia/Brisbane'); };
+refresh(); setInterval(refresh, 30 * 60 * 1000);
 </script>
 </body>
 </html>
