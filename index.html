@@ -51,6 +51,15 @@
   .desc { font-size: 12px; color: #c9ccd3; line-height: 1.5; }
   .days { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; font-size: 12px; color: #c9ccd3; }
   .days b { color: var(--text); }
+  .start { position: absolute; transform: translate(-50%, -50%); width: 132px; height: 132px; border: 0; padding: 0; border-radius: 50%; background: none; cursor: pointer; }
+  .start svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.6)); transition: transform .12s ease; }
+  .start:hover svg { filter: drop-shadow(0 0 18px rgba(255,90,40,.55)) drop-shadow(0 10px 18px rgba(0,0,0,.6)); }
+  .start:active svg { transform: scale(.94); }
+  .start:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+  .start-cap { position: absolute; transform: translate(-50%, 0); font: 600 11px Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); white-space: nowrap; text-align: center; }
+  .start.revving svg { animation: rev .5s ease-in-out; }
+  @keyframes rev { 0%,100% { transform: translate(0,0) } 20% { transform: translate(-2px,1px) } 40% { transform: translate(2px,-1px) } 60% { transform: translate(-1px,-1px) } 80% { transform: translate(1px,1px) } }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); max-width: 560px; padding: 14px 18px; border-radius: 12px; background: #1b1f27; border: 1px solid var(--accent); color: var(--text); font: 500 14px/1.45 Inter, sans-serif; box-shadow: 0 10px 30px rgba(0,0,0,.5); display: none; z-index: 10; }
   .chips { display: none; }
 
   @media (max-width: 900px) {
@@ -60,6 +69,8 @@
     .panel { position: static; width: auto; padding: 16px; }
     .bike { position: relative; height: auto; width: 100%; -webkit-mask-image: none; mask-image: none; }
     .lines, .dot, .spot { display: none; }
+    .start { position: relative; transform: none; margin: 4px auto 6px; }
+    .start-cap { position: static; transform: none; margin: 0 auto 14px; }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 16px; }
     .chips a { padding: 10px 14px; border-radius: 999px; border: 1px solid var(--accent); font: 600 12px Inter, sans-serif; text-transform: uppercase; letter-spacing: .06em; }
   }
@@ -87,6 +98,23 @@
   <section class="hero" id="hero">
     <img class="bike" id="bike" src="assets/cvo-may.webp" alt="Jubby's CVO Road Glide">
     <svg class="lines" id="lines" aria-hidden="true"></svg>
+    <button class="start" id="start" type="button" aria-label="Start: opens Gmail, Messenger and Chess.com">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <defs>
+          <radialGradient id="bezel" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fdfdfd"/><stop offset=".45" stop-color="#9aa0a8"/><stop offset=".7" stop-color="#e3e6ea"/><stop offset="1" stop-color="#4a4f57"/></radialGradient>
+          <radialGradient id="rubber" cx=".4" cy=".32" r=".75"><stop offset="0" stop-color="#e2462a"/><stop offset=".6" stop-color="#a51d12"/><stop offset="1" stop-color="#5a0d08"/></radialGradient>
+        </defs>
+        <circle cx="60" cy="60" r="57" fill="#0c0d10"/>
+        <circle cx="60" cy="60" r="53" fill="url(#bezel)"/>
+        <circle cx="60" cy="60" r="44" fill="#16171b"/>
+        <circle cx="60" cy="61" r="39" fill="url(#rubber)"/>
+        <ellipse cx="52" cy="44" rx="20" ry="9" fill="#fff" opacity=".16"/>
+        <path d="M50 45a14 14 0 1 0 20 0" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M60 36v15" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>
+        <text x="60" y="89" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="700" font-size="11" letter-spacing="2" fill="#fff">START</text>
+      </svg>
+    </button>
+    <div class="start-cap" id="startCap">Gmail · Messenger · Chess</div>
     <div class="panel">
       <div class="hero-title">Tap a part to cruise</div>
       <div class="card">
@@ -100,6 +128,7 @@
     <nav class="chips" id="chips" aria-label="Quick links"></nav>
   </section>
 </div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 // [label, url, dot x/y as % of bike image, label x/y as % of bike image (negative x = left of the image)]
@@ -110,10 +139,11 @@ const SPOTS = [
   ['Al Jazeera',  'https://www.aljazeera.com',         17, 31,  -25, 39],
   ['Gmail',       'https://mail.google.com',           80, 38,   86, 53],
   ['WhatsApp',    'https://web.whatsapp.com',          22, 45,  -25, 50],
-  ['Ground News', 'https://ground.news',               36, 55,  -25, 61],
-  ['CNN',         'https://www.cnn.com',               15, 72,  -25, 72],
+  ['CNN',         'https://www.cnn.com',               15, 72,  -25, 61],
   ['Messenger',   'https://www.facebook.com/messages', 70, 79,   34, 93]
 ];
+// The start button opens these together
+const START_URLS = ['https://mail.google.com', 'https://www.facebook.com/messages', 'https://www.chess.com'];
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const hero = document.getElementById('hero'), bike = document.getElementById('bike'), lines = document.getElementById('lines');
 
@@ -139,9 +169,26 @@ function layout() {
     svg += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#ff7a2b" stroke-opacity=".75" stroke-width="1.25" stroke-dasharray="4 4"/>`;
   });
   lines.innerHTML = svg;
+  const sb = document.getElementById('start'), sc = document.getElementById('startCap');
+  const sx = b.left - h.left + (-25 / 100) * b.width, sy = b.top - h.top + 0.81 * b.height;
+  sb.style.left = sx + 'px'; sb.style.top = sy + 'px';
+  sc.style.left = sx + 'px'; sc.style.top = (sy + 74) + 'px';
 }
 bike.complete ? layout() : bike.addEventListener('load', layout);
 window.addEventListener('resize', layout);
+
+// Start button: opens all three in new tabs
+document.getElementById('start').addEventListener('click', (e) => {
+  const btn = e.currentTarget;
+  btn.classList.remove('revving'); void btn.offsetWidth; btn.classList.add('revving');
+  let blocked = 0;
+  START_URLS.forEach((u) => { const w = window.open(u, '_blank'); if (w) { try { w.opener = null; } catch (_) {} } else { blocked++; } });
+  if (blocked) {
+    const t = document.getElementById('toast');
+    t.innerHTML = `Chrome blocked ${blocked} of the tabs. Click the blocked pop-up icon at the right of the address bar, choose <b>Always allow pop-ups</b> for this site, then press Start again.`;
+    t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(() => { t.style.display = 'none'; }, 12000);
+  }
+});
 
 // Clocks
 function tick() {
