@@ -150,11 +150,11 @@ const hero = document.getElementById('hero'), bike = document.getElementById('bi
 // Build hotspots once, then position them against the bike image whenever the layout changes
 const els = SPOTS.map(([label, url]) => {
   const dot = document.createElement('span'); dot.className = 'dot';
-  const a = document.createElement('a'); a.className = 'spot'; a.href = url; a.textContent = label;
+  const a = document.createElement('a'); a.className = 'spot'; a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = label;
   hero.append(dot, a);
   return { dot, a };
 });
-document.getElementById('chips').innerHTML = SPOTS.map(([l, u]) => `<a href="${esc(u)}">${esc(l)}</a>`).join('');
+document.getElementById('chips').innerHTML = SPOTS.map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join('');
 
 function layout() {
   const h = hero.getBoundingClientRect(), b = bike.getBoundingClientRect();
