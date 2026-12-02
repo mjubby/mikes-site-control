@@ -32,7 +32,12 @@
   .bike { position: absolute; right: 8%; bottom: 0; height: 100%; width: auto; display: block;
     -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 18%, #000 90%, transparent 100%); mask-image: linear-gradient(to right, transparent 0%, #000 18%, #000 90%, transparent 100%); }
   .lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-  .dot { position: absolute; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(255,122,43,.28); }
+  .zones { position: absolute; pointer-events: none; overflow: visible; }
+  .zones a { pointer-events: all; cursor: pointer; }
+  .zones .z { fill: #ff7a2b; fill-opacity: 0; stroke: #ff7a2b; stroke-opacity: 0; stroke-width: 2; vector-effect: non-scaling-stroke; transition: fill-opacity .15s, stroke-opacity .15s; }
+  .zones a:hover .z, .zones a:focus .z, .zones a.hot .z { fill-opacity: .18; stroke-opacity: .9; }
+  .spot.hot { background: var(--accent); color: #111; }
+  .dot { pointer-events: none; position: absolute; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(255,122,43,.28); }
   .spot { position: absolute; transform: translate(-50%, -50%); padding: 8px 13px; border-radius: 999px; background: rgba(13,15,19,.88); border: 1px solid var(--accent); font: 600 12px Inter, sans-serif; letter-spacing: .07em; text-transform: uppercase; color: #f2f3f5; white-space: nowrap; }
   .spot:hover, .spot:focus { background: var(--accent); color: #111; }
 
@@ -68,7 +73,7 @@
     .hero { height: auto; display: flex; flex-direction: column; }
     .panel { position: static; width: auto; padding: 16px; }
     .bike { position: relative; height: auto; width: 100%; -webkit-mask-image: none; mask-image: none; }
-    .lines, .dot, .spot { display: none; }
+    .lines, .dot, .spot, .zones { display: none; }
     .start { position: relative; transform: none; margin: 4px auto 6px; }
     .start-cap { position: static; transform: none; margin: 0 auto 14px; }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 16px; }
@@ -98,6 +103,7 @@
   <section class="hero" id="hero">
     <img class="bike" id="bike" src="assets/cvo-may.webp" alt="Jubby's CVO Road Glide">
     <svg class="lines" id="lines" aria-hidden="true"></svg>
+    <svg class="zones" id="zones" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
     <button class="start" id="start" type="button" aria-label="Start: opens Gmail, Messenger and Chess.com">
       <svg viewBox="0 0 120 120" aria-hidden="true">
         <defs>
@@ -131,16 +137,17 @@
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-// [label, url, dot x/y as % of bike image, label x/y as % of bike image (negative x = left of the image)]
+// [label, url, dot x/y, label x/y, clickable bike part as polygon points or ellipse 'e cx cy rx ry']
+// All values are % of the bike image (negative x = left of the image)
 const SPOTS = [
-  ['LinkedIn',    'https://www.linkedin.com',          36,  3,  -25,  6],
-  ['Claude',      'https://claude.ai',                 73, 15,  -25, 17],
-  ['Chess.com',   'https://www.chess.com',             45, 30,  -25, 28],
-  ['Al Jazeera',  'https://www.aljazeera.com',         17, 31,  -25, 39],
-  ['Gmail',       'https://mail.google.com',           80, 38,   86, 53],
-  ['WhatsApp',    'https://web.whatsapp.com',          22, 45,  -25, 50],
-  ['CNN',         'https://www.cnn.com',               15, 72,  -25, 61],
-  ['Messenger',   'https://www.facebook.com/messages', 70, 79,   34, 93]
+  ['Messenger',   'https://www.facebook.com/messages', 60, 92,   34, 93, 'e 73 81.5 22 18.5'],                                   // front wheel
+  ['LinkedIn',    'https://www.linkedin.com',          37,  4,  -25,  6, '31,2 35,0.3 43,2 43,6 40,9.5 35,7 31,4.5'],           // mirror
+  ['Claude',      'https://claude.ai',                 72, 16,  -25, 15, '55,20 58,13 66,10 76,10.5 86,13 91,20 93,28 86,26 72,23.5 60,22'], // windshield
+  ['Al Jazeera',  'https://www.aljazeera.com',         18, 28,  -25, 25, '3,30 9,27.5 17,25.5 25,26 30,28.5 29,31 18,31.5 8,32'],   // back seat
+  ['Chess.com',   'https://www.chess.com',             45, 32,  -25, 35, '36,27 41,21.5 54,20 58,22 56,33 56,47 46,47 39,40'], // fairing
+  ['Gmail',       'https://mail.google.com',           80, 38.5, 86, 53, 'e 80.5 38.5 11.5 5.5'],                             // headlight
+  ['WhatsApp',    'https://web.whatsapp.com',          24, 45,  -25, 46, '12,42 20,40.5 28,41.5 34,45 36,49 30,50.5 20,49.5 12,47.5'], // front seat
+  ['CNN',         'https://www.cnn.com',               18, 71,  -25, 64, '4,66.5 12,68 22,70.5 32,72.5 31,75 20,73.5 10,71.5 4,70']   // exhaust
 ];
 // The start button opens these together
 const START_URLS = ['https://mail.google.com', 'https://www.facebook.com/messages', 'https://www.chess.com'];
@@ -153,6 +160,17 @@ const els = SPOTS.map(([label, url]) => {
   const a = document.createElement('a'); a.className = 'spot'; a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = label;
   hero.append(dot, a);
   return { dot, a };
+});
+const zones = document.getElementById('zones');
+zones.innerHTML = SPOTS.map(([label, url, , , , , shape]) => {
+  const p = shape.split(' ');
+  const el = p[0] === 'e' ? `<ellipse class="z" cx="${p[1]}" cy="${p[2]}" rx="${p[3]}" ry="${p[4]}"/>` : `<polygon class="z" points="${shape}"/>`;
+  return `<a href="${esc(url)}" target="_blank" rel="noopener" aria-label="${esc(label)}"><title>${esc(label)}</title>${el}</a>`;
+}).join('');
+zones.querySelectorAll('a').forEach((z, i) => {
+  const on = () => { z.classList.add('hot'); els[i].a.classList.add('hot'); }, off = () => { z.classList.remove('hot'); els[i].a.classList.remove('hot'); };
+  z.addEventListener('mouseenter', on); z.addEventListener('mouseleave', off);
+  els[i].a.addEventListener('mouseenter', on); els[i].a.addEventListener('mouseleave', off);
 });
 document.getElementById('chips').innerHTML = SPOTS.map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join('');
 
@@ -169,6 +187,7 @@ function layout() {
     svg += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#ff7a2b" stroke-opacity=".75" stroke-width="1.25" stroke-dasharray="4 4"/>`;
   });
   lines.innerHTML = svg;
+  Object.assign(zones.style, { left: (b.left - h.left) + 'px', top: (b.top - h.top) + 'px', width: b.width + 'px', height: b.height + 'px' });
   const sb = document.getElementById('start'), sc = document.getElementById('startCap');
   const sx = b.left - h.left + (-25 / 100) * b.width, sy = b.top - h.top + 0.81 * b.height;
   sb.style.left = sx + 'px'; sb.style.top = sy + 'px';
